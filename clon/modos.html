@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="description" content="Modos y niveles contra la máquina" />
+  <title>chess for homeless by homeless · Modos de partida</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="index.html">chess for homeless</a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="nav__link" href="index.html">Inicio</a>
+        <a class="nav__link nav__link--active" href="modos.html">Modos</a>
+        <a class="nav__link" href="partida.html">Tablero</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 class="hero__title">Modos y niveles contra la máquina</h1>
+      <p class="hero__lead">
+        Selecciona una configuración de práctica para abrir el tablero con ese enfoque.
+      </p>
+    </section>
+
+    <section class="grid-cards" aria-label="Listado de modos">
+      <article class="card">
+        <h2 class="card__title">Principiante · Profundidad 1</h2>
+        <p class="card__meta">Respuesta rápida para probar aperturas y movimientos básicos.</p>
+        <p class="card__meta">Ideal para quienes se inician en la calle y no quieren perder la mayoría de sus lujos (Preparado para principiantes).</p>
+        <img class="card__img" src="assets/principiante.jpg" alt="mansión de principiante" width="300" height="200" style="width: 300px; height: 200px;" /> 
+        <div class="actions">
+          <a class="btn btn--primary" href="partida.html?modo=principiante">Seleccionar</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="card__title">Táctico · Profundidad 2</h2>
+        <p class="card__meta">Equilibrio entre velocidad y cálculo con poda alfa-beta.</p>
+        <p class="card__meta">Ideal para quienes quieren un reto sin perder la dignidad (Preparado para intermedios).</p>
+        <img class="card__img" src="assets/tactico.jpg" alt="Tablero táctico de entrenamiento" width="300" height="200" style="width: 300px; height: 200px;" />
+        <div class="actions">
+          <a class="btn btn--primary" href="partida.html?modo=tactico">Seleccionar</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="card__title">Avanzado · Profundidad 3</h2>
+        <p class="card__meta">Mayor profundidad de análisis para partidas más exigentes.</p>
+        <p class="card__meta">Ideal para quienes quieren sentir como es vivir como homeless (Preparado para avanzados).</p>
+        <img class="card__img" src="assets/avanzado.jpg" alt="Tablero avanzado de entrenamiento" width="300" height="200" />
+        <div class="actions">
+          <a class="btn btn--primary" href="partida.html?modo=avanzado">Seleccionar</a>
+        </div>
+      </article>
+      <article class="card">
+        <img class="card__img" src="assets/ganadores.jpg" alt="Tablero táctico de entrenamiento" width="300" height="200" />
+        <h2 class="card__title">Nuestros ganadores mundialmente reconocidos</h2>
+        <p class="card__meta">Equilibrio entre velocidad y habilidad para ganar el derecho de ser el mejor homeless</p>
+</article>
+    </section>
+  </main>
+</body>
+</html>
