@@ -155,6 +155,13 @@ a {
   font-size: 0.88rem;
 }
 
+.card__img {
+  width: 300px;
+  height: 200px;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
 /* Pantalla 3: Detalle (tablero + panel lateral) */
 .partida-layout {
   display: grid;
