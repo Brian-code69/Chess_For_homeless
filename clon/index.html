@@ -1,19 +1,53 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recreación · Inicio</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header>
-      <!-- Tu marca, no la del sitio original -->
-    </header>
-    <main>
-      <!-- Pantalla 1 de 3 -->
-    </main>
-    <footer></footer>
-    <script src="./main.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>chess for homeless by homeless · Inicio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="index.html">chess for homeless</a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="nav__link nav__link--active" href="index.html">Inicio</a>
+        <a class="nav__link" href="modos.html">Modos</a>
+        <a class="nav__link" href="partida.html">Tablero</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 class="hero__title">Ajedrez contra la máquina, directo al tablero</h1>
+      <p class="hero__lead">
+        Partidas contra la ia utilizando la búsqueda con
+        Minimax con poda alfa-beta en una interfaz hecha idealmente para homeless.
+      </p>
+      <p class="hero__lead">
+        Pensado para ser utilizado por personas sin hogar (aunque no entiendo porque tendrías telefono siendo homeless...).
+      </p>
+      <div class="actions">
+        <a class="btn btn--primary" href="partida.html?modo=tactico">Jugar partida</a>
+        <a class="btn" href="modos.html">Ver modos y niveles</a>
+      </div>
+    </section>
+
+    <section class="grid-cards" aria-label="Accesos rápidos">
+      <article class="card">
+        <h2 class="card__title">1. Elige un nivel</h2>
+        <p class="card__meta">Ajusta la profundidad de búsqueda según tu ritmo de juego.</p>
+      </article>
+      <article class="card">
+        <h2 class="card__title">2. Compatibilidad completa con dispositivos móviles y PC</h2>
+        <p class="card__meta">Tablero visible en móvil y panel lateral ampliado en escritorio.</p>
+      </article>
+      <article class="card">
+        <h2 class="card__title">3. Revisa el detalle</h2>
+        <p class="card__meta">Consulta turno, estado y registro de jugadas en un vistazo.</p>
+      </article>
+    </section>
+  </main>
+</body>
 </html>

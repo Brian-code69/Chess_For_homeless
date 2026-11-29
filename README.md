@@ -168,3 +168,13 @@ El paso a paso detallado está en `tutoriales/05-flujo-de-trabajo-diario.md` del
 | `node: bad option: --env-file-if-exists` o errores con `.ts` | Node.js viejo | Instala Node 24: `node --version` debe decir v24 o superior |
 | `Executable doesn't exist` en Playwright | Falta el navegador | `npx playwright install chromium` |
 | La CI falla pero en tu máquina pasa | No corriste `npm run check` o falta un archivo en el commit | Lee el log en la pestaña **Actions** del repositorio |
+
+## Comparación lado a lado — Referencia vs. `clon/` (H1.2)
+
+Comparativa visual y estructural entre el sitio de referencia (`https://lichess.org`, sin recrear su marca ni pantallas de inicio de sesión o pago) y las **3 pantallas clave** construidas desde cero en `clon/` con HTML, CSS y JavaScript propios para `chess-for-homeless` a **375 px** y **1280 px**:
+
+| Pantalla | Referencia (captura) | Recreación en `clon/` (captura) | Qué cambia en `chess-for-homeless` |
+| --- | --- | --- | --- |
+| **Inicio** | ![Inicio referencia](docs/captures/inicioref.png) | ![Inicio clon](docs/captures/inicio.png) | Marca propia, acceso directo a jugar contra la máquina y modos, sin login ni pagos |
+| **Listado (Modos)** | ![Modos referencia](docs/captures/modosref.png) | ![Modos clon](docs/captures/modos.png) | Enfoque en niveles/profundidades para el motor y práctica, evitando saturación de menús |
+| **Detalle (Tablero)** | ![Tablero referencia](docs/captures/tableroref.png) | ![Tablero clon](docs/captures/tablero.png) | Tablero de 8x8 y panel lateral adaptados a 375 px y 1280 px, listos para movimientos legales y Minimax con poda alfa-beta |
