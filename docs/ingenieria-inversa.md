@@ -82,17 +82,17 @@
 
 | Categoría | Original (antes) | Recreación `clon/` (después) | Diferencia |
 | --- | --- | --- | --- |
-| Rendimiento | 98 | — | — |
-| Accesibilidad | 77 | — | — |
-| Prácticas recomendadas | 96 | — | — |
-| SEO | 77 | — | — |
+| Rendimiento | 98 | 100 | +2 |
+| Accesibilidad | 77 | 100 | +23 |
+| Prácticas recomendadas | 96 | 92 | —4 |
+| SEO | 77 | 100 | +23 |
 ## 5. Rendimiento y accesibilidad (pestaña Lighthouse)
 
 | Métrica | Sitio original | Mi versión |
 | --- | --- | --- |
-| Rendimiento | | |
-| Accesibilidad | | |
-| Buenas prácticas | | |
+| Rendimiento | 98 | 100 |
+| Accesibilidad | 77 | 100 |
+| Buenas prácticas | 96 | 92 |
 
 ## 6. Hallazgos
 
@@ -102,6 +102,6 @@
 
 ## 7. Tres mejoras que hice en mi versión (H1.3)
 
-1.
-2.
-3.
+1.Accesibilidad y foco por teclado: Ajusté en estructura/etiquetas o navegación por teclado (Tab) y cómo se reflejó en que Accesibilidad pasara de 77 a 100 (15/15). -Antes: `docs/img/antesinx.png` -Despues: `docs/img/despuesinx.png`
+2.Metadatos SEO y medición por servidor local:  Añadí en el <head> de las vistas (como <meta name="description">) y por qué servir desde localhost en lugar de file:// permitió que SEO subiera de 77 a 100 y que Rendimiento marcara 100 con métricas HTTP reales. -Antes `docs/img/ejemplo1.png` -Despues: `docs/img/despuesprt.png`
+3.Proporción de imágenes y presentación visual: Cambié en las imágenes de clon/ (como object-fit: cover y el ajuste de dimensiones/proporciones) para evitar distorsiones o avisos de aspect ratio y mantener la interfaz limpia. -Antes: `docs/img/antesmd.png` -Despues: `docs/img/despuesmd.png`
