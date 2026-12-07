@@ -3,6 +3,7 @@
 import { request } from '../shared/http-client.ts';
 import type { Task, TaskInput } from './task.model.ts';
 
+
 export const taskApi = {
   list: () => request<Task[]>('/tasks'),
   create: (input: TaskInput) => request<Task>('/tasks', { method: 'POST', body: JSON.stringify(input) }),
