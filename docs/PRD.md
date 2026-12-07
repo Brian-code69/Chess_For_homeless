@@ -76,28 +76,70 @@ Lo que NO vas a construir.
 
 ## 8. Modelo de datos
 
+## 8. Modelo de datos
+
 Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones.
-GitHub dibuja diagramas Mermaid; edita este ejemplo:
+
+- **Entidades principales (6 tablas, superando el mínimo de 5):** `PLAYER_PROFILE`, `GAME`, `MOVE`, `ENGINE_EVALUATION`, `OPENING_TAG` y `GAME_OPENING_TAG`.
+- **Relación muchos a muchos ($N:M$):** resuelta mediante la tabla puente `GAME_OPENING_TAG` (`game_id` + `opening_tag_id` como clave primaria compuesta), permitiendo que una partida tenga varias etiquetas tácticas/de apertura y que una misma etiqueta aplique a múltiples partidas.
 
 ```mermaid
 erDiagram
+  PLAYER_PROFILE ||--o{ GAME : plays
   GAME ||--o{ MOVE : contains
+  MOVE ||--o| ENGINE_EVALUATION : evaluated_by
+  GAME ||--o{ GAME_OPENING_TAG : tagged_with
+  OPENING_TAG ||--o{ GAME_OPENING_TAG : classifies
+
+  PLAYER_PROFILE {
+    uuid id PK
+    text display_name
+    int preferred_depth
+    text preferred_side
+    timestamptz created_at
+  }
+
   GAME {
     uuid id PK
+    uuid player_id FK
     text status
     text ai_side
     int search_depth
     text fen
+    text result
     timestamptz created_at
   }
+
   MOVE {
     uuid id PK
     uuid game_id FK
     int ply_number
     text san
     text uci
-    int eval_score
+    text fen_after
     timestamptz played_at
+  }
+
+  ENGINE_EVALUATION {
+    uuid id PK
+    uuid move_id FK
+    int eval_score
+    int depth_reached
+    int nodes_visited
+    int elapsed_ms
+  }
+
+  OPENING_TAG {
+    uuid id PK
+    text eco_code
+    text name
+    text category
+  }
+
+  GAME_OPENING_TAG {
+    uuid game_id PK,FK
+    uuid opening_tag_id PK,FK
+    timestamptz assigned_at
   }
 
 ## 9. Reto técnico distintivo
