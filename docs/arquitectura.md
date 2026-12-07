@@ -28,21 +28,31 @@ src/
     └── web/                index.html, main.ts (arranca las pantallas), styles.css
 ```
 
-## Cómo se ve en un producto real
+## ## Funcionalidades de Chess for Homeless
 
-Ejemplo, proyecto 1 · *Punto de venta para bodega*:
+Estructura organizada por dominio del negocio en `src/`:
 
-```
 src/
-├── products/      catálogo, código de barras, precios
-├── inventory/     existencias, entradas, ajustes
-├── sales/         venta, carrito, deshacer (usa shared/structures/stack.ts)
-├── customers/     clientes y su historial
-├── reports/       reporte de ventas con JOIN y gráfico en Canvas
-├── auth/          registro, inicio de sesión y roles
-├── shared/
-└── app/
-```
+├── matches/                 ← Partidas de ajedrez: tablero, movimientos legales, estado e historial
+│   ├── matches.model.ts     tipos y validación de la partida y jugadas
+│   ├── matches.repository.ts consultas SQL parametrizadas de partidas
+│   ├── matches.routes.ts    endpoints HTTP de partidas
+│   ├── matches.api.ts       llamadas del frontend a la API de partidas
+│   └── matches.view.ts      interfaz del tablero y flujo de partida
+├── game-modes/              ← Modos de juego: ritmos de tiempo, dificultad del motor y modalidades
+│   ├── chess.model.ts       tipos y validación de modos de juego
+│   ├── chess.repository.ts  consultas SQL de modos configurados
+│   ├── chess.routes.ts      endpoints HTTP de modos de juego
+│   ├── chess.api.ts         llamadas del frontend a modos de juego
+│   └── chess.view.ts        selector de modos de juego
+├── stats/                   ← Estadísticas: resultados, victorias, derrotas y métricas por jugador
+│   ├── stat.model.ts        tipos y validación de estadísticas
+│   ├── stat.repository.ts   consultas SQL agregadas de resultados
+│   ├── stat.routes.ts       endpoints HTTP de estadísticas
+│   ├── stat.api.ts          llamadas del frontend a estadísticas
+│   └── stat.view.ts         panel de estadísticas del jugador
+├── shared/                  ← Código técnico reutilizable sin reglas de negocio
+└── app/                     ← Punto de entrada: servidor HTTP, montaje de rutas y arranque web
 
 Sin leer una línea de código se sabe que es un sistema de ventas. Con capas técnicas
 (`controllers/`, `models/`, `services/`) podría ser cualquier cosa.
