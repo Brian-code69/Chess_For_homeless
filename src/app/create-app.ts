@@ -39,7 +39,7 @@ export function createApp({ pool }: { pool: Pool }) {
   });
 
   // Una línea por funcionalidad. Cuando agregues src/sales, aquí va /api/sales.
-  app.use('/api/tasks', createTaskRouter(createTaskRepository(pool)));
+ 
   app.use('/api/matches', createMatchRouter(createMatchRepository(pool)));
 
   app.use('/api', (_req, res) => {
