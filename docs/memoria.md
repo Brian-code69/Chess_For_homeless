@@ -1,0 +1,1 @@
+"Al cargar 10.000 registros el montón JS subió de 5,6 MB a 8,2 MB; al eliminar la referencia y forzar el recolector de basura (GC) bajó  aproximadamente a 6,6 MB, liberando aproximadamente 1,6 MB pero conservando un remanente (~1 MB sobre la base) por cachés/cadenas de V8, metadatos de ejecución y contexto del navegador."
