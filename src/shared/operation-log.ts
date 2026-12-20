@@ -16,6 +16,8 @@
 // En la defensa te preguntarán: ¿qué es un descriptor?, ¿por qué hay que cerrarlo?,
 // ¿qué pasa si el proceso muere sin cerrarlo?
 
+import type { FileHandle } from "node:fs/promises";
+
 export class OperationLog {
   private handle: FileHandle | null = null;
   private readonly filePath: string;
@@ -23,3 +25,4 @@ export class OperationLog {
   constructor(filePath = 'data/operaciones.log') {
     this.filePath = filePath;
   }
+}
