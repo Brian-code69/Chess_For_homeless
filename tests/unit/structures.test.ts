@@ -1,12 +1,40 @@
 // Pruebas pendientes de tus estructuras de datos (épica E3).
 // Cuando implementes cada una, reemplaza `it.todo` por pruebas reales.
 // Criterio de H8.1: al menos 20 pruebas unitarias en verde al final del semestre.
-import { describe, it } from 'vitest';
+
+import { describe, expect, it } from 'vitest';
+import { DoublyLinkedList } from '../../src/shared/structures/linked-list.js';
 
 describe('DoublyLinkedList (H3.1)', () => {
-  it.todo('append y prepend agregan al final y al inicio');
-  it.todo('removeAt elimina por posición y reconecta los vecinos');
-  it.todo('toArray recorre de inicio a fin');
+  it('append y prepend agregan al final y al inicio', () => {
+    const list = new DoublyLinkedList<string>();
+    list.append('e4');
+    list.append('Nf3');
+    list.prepend('d4');
+
+    expect(list.size).toBe(3);
+    expect(list.toArray()).toEqual(['d4', 'e4', 'Nf3']);
+  });
+
+  it('removeAt elimina por posición y reconecta los vecinos', () => {
+    const list = new DoublyLinkedList<string>();
+    list.append('e4');
+    list.append('e5');
+    list.append('Nf3');
+
+    expect(list.removeAt(1)).toBe('e5');
+    expect(list.size).toBe(2);
+    expect(list.toArray()).toEqual(['e4', 'Nf3']);
+  });
+
+  it('toArray recorre de inicio a fin', () => {
+    const list = new DoublyLinkedList<number>();
+    expect(list.toArray()).toEqual([]);
+
+    list.append(1);
+    list.append(2);
+    expect(list.toArray()).toEqual([1, 2]);
+  });
 });
 
 describe('Queue (H3.3)', () => {
