@@ -48,3 +48,30 @@ describe('HashTable (H3.4)', () => {
   it.todo('crece (rehash) al superar el factor de carga');
   it.todo('busca en tiempo constante promedio con 10.000 claves');
 });
+import { Queue } from '../../src/shared/structures/queue.js';
+
+describe('Queue (H3.3)', () => {
+  it('dequeue devuelve en el mismo orden en que entraron (FIFO)', () => {
+    const cola = new Queue<string>();
+    cola.enqueue('turno-1');
+    cola.enqueue('turno-2');
+    cola.enqueue('turno-3');
+
+    // Deben salir en el mismo orden en que entraron.
+    expect(cola.dequeue()).toBe('turno-1');
+    expect(cola.dequeue()).toBe('turno-2');
+    expect(cola.dequeue()).toBe('turno-3');
+    expect(cola.dequeue()).toBeUndefined();
+  });
+
+  it('dequeue es O(1) con 100.000 elementos', () => {
+    const cola = new Queue<number>();
+    const total = 100_000;
+
+    // Metemos 100 mil y luego sacamos 100 mil; con shift() esto tardaría mucho.
+    for (let i = 0; i < total; i++) cola.enqueue(i);
+    for (let i = 0; i < total; i++) expect(cola.dequeue()).toBe(i);
+
+    expect(cola.size).toBe(0);
+  });
+});
