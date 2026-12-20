@@ -16,11 +16,10 @@
 // En la defensa te preguntarán: ¿qué es un descriptor?, ¿por qué hay que cerrarlo?,
 // ¿qué pasa si el proceso muere sin cerrarlo?
 
-export type OperationLog = {
-  write(entry: { action: string; entity: string; id?: number }): Promise<void>;
-  close(): Promise<void>;
-};
+export class OperationLog {
+  private handle: FileHandle | null = null;
+  private readonly filePath: string;
 
-export async function openOperationLog(_path: string): Promise<OperationLog> {
-  throw new Error('Pendiente: historia H5.2');
-}
+  constructor(filePath = 'data/operaciones.log') {
+    this.filePath = filePath;
+  }
