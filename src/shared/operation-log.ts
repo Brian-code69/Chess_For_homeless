@@ -27,8 +27,11 @@ export type OperationLogEntry = {
 
 export class OperationLog {
   private handle: FileHandle | null = null;
+  private readonly filePath: string;
 
-  constructor(private readonly filePath = 'data/operaciones.log') {}
+  constructor(filePath = 'data/operaciones.log') {
+    this.filePath = filePath;
+  }
 
   async init(): Promise<void> {
     if (this.handle) return;
